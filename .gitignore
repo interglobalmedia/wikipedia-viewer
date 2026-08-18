@@ -1,3 +1,4 @@
+git-commit-messages.md
 node_modules/
 .DS_Store
 app/.DS_Store
@@ -5,3 +6,5 @@ npm-debug.log
 .publish
 .viscode
 .vscode/
+dist/
+coverage/
