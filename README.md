@@ -105,7 +105,9 @@ npm test -- --reporter=verbose
 
 ## Project Structure
 
-This is the same folder and file layout you'd see browsing the repository on GitHub or opening it in a code editor — folders listed before files, alphabetically within each group:
+This is the same folder and file layout you'd see browsing the repository on
+GitHub or opening it in a code editor — folders listed before files,
+alphabetically within each group:
 
 ```
 .
@@ -148,7 +150,11 @@ This is the same folder and file layout you'd see browsing the repository on Git
 └── vite.config.js
 ```
 
-If you ran `tree -a -I 'node_modules|.git|.DS_Store|.vscode|.publish|coverage|output.txt|git-commit-messages.md'` from the command line — filtering out the same noise this diagram excludes, but without `--dirsfirst` — files and folders would be listed together, alphabetically, rather than folders-first:
+If you ran
+`tree -a -I 'node_modules|.git|.DS_Store|.vscode|.publish|coverage|output.txt|git-commit-messages.md'`
+from the command line — filtering out the same noise this diagram excludes, but
+without `--dirsfirst` — files and folders would be listed together,
+alphabetically, rather than folders-first:
 
 ```
 .
