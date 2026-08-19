@@ -103,15 +103,38 @@ Pass --reporter to control terminal output format:
 npm test -- --reporter=verbose
 ```
 
-# Project Structure
+## Project Structure
+
+This is the same folder and file layout you'd see browsing the repository on GitHub or opening it in a code editor — folders listed before files, alphabetically within each group:
 
 ```
 .
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml           # GitHub Pages deploy workflow
+│       └── deploy.yml
 ├── .husky/
-│   └── pre-commit                # Runs npm run validate
+│   └── pre-commit
+├── public/
+│   └── favicon.ico
+├── src/
+│   ├── modules/
+│   │   ├── scrollStep.js
+│   │   ├── scrollStep.test.js
+│   │   ├── wikiViewerInit.js
+│   │   └── wikiViewerInit.test.js
+│   ├── styles/
+│   │   ├── base/
+│   │   │   ├── _global.scss
+│   │   │   └── _variables.scss
+│   │   ├── modules/
+│   │   │   ├── _footer.scss
+│   │   │   ├── _random.scss
+│   │   │   ├── _results.scss
+│   │   │   ├── _scroll.scss
+│   │   │   ├── _search.scss
+│   │   │   └── _section.scss
+│   │   └── styles.scss
+│   └── index.js
 ├── .gitignore
 ├── .prettierignore
 ├── .prettierrc.json
@@ -119,30 +142,52 @@ npm test -- --reporter=verbose
 ├── .stylelintrc.json
 ├── eslint.config.js
 ├── index.html
-├── package.json
 ├── package-lock.json
+├── package.json
+├── README.md
+└── vite.config.js
+```
+
+If you ran `tree -a -I 'node_modules|.git|.DS_Store|.vscode|.publish|coverage|output.txt|git-commit-messages.md'` from the command line — filtering out the same noise this diagram excludes, but without `--dirsfirst` — files and folders would be listed together, alphabetically, rather than folders-first:
+
+```
+.
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+├── .gitignore
+├── .husky/
+│   └── pre-commit
+├── .prettierignore
+├── .prettierrc.json
+├── .stylelintignore
+├── .stylelintrc.json
+├── eslint.config.js
+├── index.html
+├── package-lock.json
+├── package.json
 ├── public/
 │   └── favicon.ico
 ├── README.md
 ├── src/
-│   ├── index.js                  # App entry point and event wiring
+│   ├── index.js
 │   ├── modules/
 │   │   ├── scrollStep.js
 │   │   ├── scrollStep.test.js
 │   │   ├── wikiViewerInit.js
 │   │   └── wikiViewerInit.test.js
 │   └── styles/
-│       ├── styles.scss           # Entry stylesheet, imports base/ and modules/
 │       ├── base/
 │       │   ├── _global.scss
 │       │   └── _variables.scss
-│       └── modules/
-│           ├── _footer.scss
-│           ├── _random.scss
-│           ├── _results.scss
-│           ├── _scroll.scss
-│           ├── _search.scss
-│           └── _section.scss
+│       ├── modules/
+│       │   ├── _footer.scss
+│       │   ├── _random.scss
+│       │   ├── _results.scss
+│       │   ├── _scroll.scss
+│       │   ├── _search.scss
+│       │   └── _section.scss
+│       └── styles.scss
 └── vite.config.js
 ```
 
