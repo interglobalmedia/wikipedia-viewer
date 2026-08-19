@@ -1,22 +1,24 @@
 # Wikipedia Viewer
 
-## User Story 
+## User Story
 
-- I can search **Wikipedia** entries in a **search box** and see
-the resulting **Wikipedia** entries.
+- I can search **Wikipedia** entries in a **search box** and see the resulting
+  **Wikipedia** entries.
 
 - I can click a button to see a _**random**_ **Wikipedia** entry.
 
-This is a modern rebuild of the original [Wikipedia Viewer](https://github.com/interglobalmedia/wikipedia-viewer/tree/0550b17eb62a489c83b73027131eec2a33b9b80b). Same concept, refreshed tooling.
+This is a modern rebuild of the original
+[Wikipedia Viewer](https://github.com/interglobalmedia/wikipedia-viewer/tree/0550b17eb62a489c83b73027131eec2a33b9b80b).
+Same concept, refreshed tooling.
 
 ## What changed from the original
 
-|| Original | Migration |
-| --- | --- | --- |
+|                      | Original                                                       | Migration                                                                                                                                        |
+| -------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Code Quality Tooling | ESLint 8, Prettier 2, Stylelint 14 (`.eslintrc.json`), Husky 7 | ESLint 10 flat config (`eslint.config.js`), Prettier 3, Stylelint 17, Husky 9 — `validate` now gates on lint, stylelint, format check, and tests |
-| Styles | SCSS via node-sass (end-of-life) | SCSS via [Dart Sass](https://sass-lang.com/dart-sass/) |
-| Deployment | gh-pages npm package | GitHub Actions workflow |
-| Testing | None | [Vitest](https://vitest.dev) + [Istanbul](https://istanbul.js.org) coverage |
+| Styles               | SCSS via node-sass (end-of-life)                               | SCSS via [Dart Sass](https://sass-lang.com/dart-sass/)                                                                                           |
+| Deployment           | gh-pages npm package                                           | GitHub Actions workflow                                                                                                                          |
+| Testing              | None                                                           | [Vitest](https://vitest.dev) + [Istanbul](https://istanbul.js.org) coverage                                                                      |
 
 ## Getting started
 
@@ -36,13 +38,19 @@ npm run preview   # preview the production build locally
 
 ## Deployment
 
-A GitHub Actions workflow (.github/workflows/deploy.yml) builds the app and deploys it to GitHub Pages automatically on every push to main. It can also be triggered manually from the Actions tab → Deploy to GitHub Pages → Run workflow.
+A GitHub Actions workflow (.github/workflows/deploy.yml) builds the app and
+deploys it to GitHub Pages automatically on every push to main. It can also be
+triggered manually from the Actions tab → Deploy to GitHub Pages → Run workflow.
 
-One-time setup, before the workflow can succeed: go to Settings → Pages in the repo and set Source to GitHub Actions. This has to be done first — if the workflow runs before the Pages source is set, it'll fail since the github-pages deployment environment doesn't exist yet.
+One-time setup, before the workflow can succeed: go to Settings → Pages in the
+repo and set Source to GitHub Actions. This has to be done first — if the
+workflow runs before the Pages source is set, it'll fail since the github-pages
+deployment environment doesn't exist yet.
 
 ## Testing
 
-This project uses Vitest for testing and Istanbul for code coverage. Tests currently cover 100% of the code base.
+This project uses Vitest for testing and Istanbul for code coverage. Tests
+currently cover 100% of the code base.
 
 ## Run all tests (watch mode)
 
@@ -50,7 +58,8 @@ This project uses Vitest for testing and Istanbul for code coverage. Tests curre
 npm test
 ```
 
-Vitest runs in watch mode by default — it re-runs affected tests automatically on file changes until you exit with Ctrl+C.
+Vitest runs in watch mode by default — it re-runs affected tests automatically
+on file changes until you exit with Ctrl+C.
 
 ## Run a specific test file
 
@@ -73,18 +82,20 @@ npm test -- -t "wikiViewerInit"
 ```shell
 npm run coverage
 ```
-Coverage output is written to the coverage/ directory using the Istanbul provider.
+
+Coverage output is written to the coverage/ directory using the Istanbul
+provider.
 
 ## Reporter options
 
 Pass --reporter to control terminal output format:
 
-| Reporter | Description |
-| --- | --- |
+| Reporter           | Description                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------- |
 | --reporter=verbose | Shows every individual test name and pass/fail status — useful for seeing exactly which tests ran |
-| --reporter=dot | Minimal output — one dot per passing test, x for failures. Good for large suites |
-| --reporter=json | Outputs results as JSON — useful for piping into other tools |
-| --reporter=junit | XML format — common in CI pipelines that ingest JUnit reports (Jenkins, etc.) |
+| --reporter=dot     | Minimal output — one dot per passing test, x for failures. Good for large suites                  |
+| --reporter=json    | Outputs results as JSON — useful for piping into other tools                                      |
+| --reporter=junit   | XML format — common in CI pipelines that ingest JUnit reports (Jenkins, etc.)                     |
 
 **Example:**
 
@@ -92,8 +103,9 @@ Pass --reporter to control terminal output format:
 npm test -- --reporter=verbose
 ```
 
-## Project Structure
+# Project Structure
 
+```
 .
 ├── .github/
 │   └── workflows/
@@ -132,10 +144,10 @@ npm test -- --reporter=verbose
 │           ├── _search.scss
 │           └── _section.scss
 └── vite.config.js
+```
 
 ---
 
 ## Credits
 
 Maria D. Campbell
-
