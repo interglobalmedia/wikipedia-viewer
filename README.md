@@ -15,7 +15,7 @@ Same concept, refreshed tooling.
 
 |                      | Original                                                       | Migration                                                                                                                                        |
 | -------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Code Quality Tooling | ESLint 8, Prettier 2, Stylelint 14 (`.eslintrc.json`), Husky 7 | ESLint 10 flat config (`eslint.config.js`), Prettier 3, Stylelint 17, Husky 9 — `validate` now gates on lint, stylelint, format check, and tests |
+| Code Quality Tooling | ESLint 8, Prettier 2, Stylelint 14 (`.eslintrc.json`), Husky 7 | ESLint 10 flat config (`eslint.config.js`), Prettier 3, Stylelint 17, Husky 9. `validate` now gates on lint, stylelint, format check, and tests |
 | Styles               | SCSS via node-sass (end-of-life)                               | SCSS via [Dart Sass](https://sass-lang.com/dart-sass/)                                                                                           |
 | Deployment           | gh-pages npm package                                           | GitHub Actions workflow                                                                                                                          |
 | Testing              | None                                                           | [Vitest](https://vitest.dev) + [Istanbul](https://istanbul.js.org) coverage                                                                      |
@@ -43,9 +43,7 @@ deploys it to GitHub Pages automatically on every push to main. It can also be
 triggered manually from the Actions tab → Deploy to GitHub Pages → Run workflow.
 
 One-time setup, before the workflow can succeed: go to Settings → Pages in the
-repo and set Source to GitHub Actions. This has to be done first — if the
-workflow runs before the Pages source is set, it'll fail since the github-pages
-deployment environment doesn't exist yet.
+repo and set Source to GitHub Actions. This has to be done first. If the workflow runs before the Pages source is set, it'll fail since the github-pages deployment environment doesn't exist yet.
 
 ## Testing
 
@@ -58,8 +56,7 @@ currently cover 100% of the code base.
 npm test
 ```
 
-Vitest runs in watch mode by default — it re-runs affected tests automatically
-on file changes until you exit with Ctrl+C.
+Vitest runs in watch mode by default. It re-runs affected tests automatically on file changes until you exit with Ctrl+C.
 
 ## Run a specific test file
 
@@ -92,10 +89,10 @@ Pass --reporter to control terminal output format:
 
 | Reporter           | Description                                                                                       |
 | ------------------ | ------------------------------------------------------------------------------------------------- |
-| --reporter=verbose | Shows every individual test name and pass/fail status — useful for seeing exactly which tests ran |
-| --reporter=dot     | Minimal output — one dot per passing test, x for failures. Good for large suites                  |
-| --reporter=json    | Outputs results as JSON — useful for piping into other tools                                      |
-| --reporter=junit   | XML format — common in CI pipelines that ingest JUnit reports (Jenkins, etc.)                     |
+| --reporter=verbose | Shows every individual test name and pass/fail status, useful for seeing exactly which tests ran |
+| --reporter=dot     | Minimal output: one dot per passing test, x for failures. Good for large suites                   |
+| --reporter=json    | Outputs results as JSON, useful for piping into other tools                                       |
+| --reporter=junit   | XML format, common in CI pipelines that ingest JUnit reports (Jenkins, etc.)                       |
 
 **Example:**
 
@@ -105,9 +102,7 @@ npm test -- --reporter=verbose
 
 ## Project Structure
 
-This is the same folder and file layout you'd see browsing the repository on
-GitHub or opening it in a code editor — folders listed before files,
-alphabetically within each group:
+This is the same folder and file layout you'd see browsing the repository on GitHub or opening it in a code editor, folders listed before files, alphabetically within each group:
 
 ```
 .
@@ -150,20 +145,16 @@ alphabetically within each group:
 └── vite.config.js
 ```
 
-If you ran
-`tree -a -I 'node_modules|.git|.DS_Store|.vscode|.publish|coverage|output.txt|git-commit-messages.md'`
-from the command line — filtering out the same noise this diagram excludes, but
-without `--dirsfirst` — files and folders would be listed together,
-alphabetically, rather than folders-first:
+If you run `tree -a -I 'node_modules|.git|.DS_Store|.vscode|.publish|coverage|output.txt|git-commit-messages.md|_'` from the command line, filtering out the same noise this diagram excludes but without `--dirsfirst`, it results in the following, with files and folders listed together alphabetically rather than folders-first:
 
 ```
 .
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
+├── .github
+│   └── workflows
+│       └── deploy.yml
 ├── .gitignore
-├── .husky/
-│   └── pre-commit
+├── .husky
+│   └── pre-commit
 ├── .prettierignore
 ├── .prettierrc.json
 ├── .stylelintignore
@@ -172,29 +163,31 @@ alphabetically, rather than folders-first:
 ├── index.html
 ├── package-lock.json
 ├── package.json
-├── public/
-│   └── favicon.ico
+├── public
+│   └── favicon.ico
 ├── README.md
-├── src/
-│   ├── index.js
-│   ├── modules/
-│   │   ├── scrollStep.js
-│   │   ├── scrollStep.test.js
-│   │   ├── wikiViewerInit.js
-│   │   └── wikiViewerInit.test.js
-│   └── styles/
-│       ├── base/
-│       │   ├── _global.scss
-│       │   └── _variables.scss
-│       ├── modules/
-│       │   ├── _footer.scss
-│       │   ├── _random.scss
-│       │   ├── _results.scss
-│       │   ├── _scroll.scss
-│       │   ├── _search.scss
-│       │   └── _section.scss
-│       └── styles.scss
+├── src
+│   ├── index.js
+│   ├── modules
+│   │   ├── scrollStep.js
+│   │   ├── scrollStep.test.js
+│   │   ├── wikiViewerInit.js
+│   │   └── wikiViewerInit.test.js
+│   └── styles
+│       ├── base
+│       │   ├── _global.scss
+│       │   └── _variables.scss
+│       ├── modules
+│       │   ├── _footer.scss
+│       │   ├── _random.scss
+│       │   ├── _results.scss
+│       │   ├── _scroll.scss
+│       │   ├── _search.scss
+│       │   └── _section.scss
+│       └── styles.scss
 └── vite.config.js
+
+10 directories, 28 files
 ```
 
 ---
